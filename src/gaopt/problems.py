@@ -116,7 +116,6 @@ class KnapsackInstance:
         if len(bits) != self.n or any(b not in (0, 1) for b in bits):
             raise ValueError(f"not a 0/1 selection of length {self.n}: {bits!r}")
         weight = sum(it.weight for it, b in zip(self.items, bits) if b)
-        weight = sum(it.weight for it, b in zip(self.items, bits) if b)
         value = sum(it.value for it, b in zip(self.items, bits) if b)
         return weight, value
 
@@ -183,10 +182,36 @@ def demo_knapsack_instance() -> KnapsackInstance:
             value=rng.randint(3, 25),
         )
         for i in range(18)
-        for i in range(18)
     )
     return KnapsackInstance(name="demo-pack-18", items=items, capacity=50)
 
 
-def tiny_knapsack_instance() -> KnapsackItem:
-    pass
+def tiny_knapsack_instance() -> KnapsackInstance:
+    """Hand-checkable: capacity 10; best is items B+C (w 4+5=9, v 7+8=15).
+
+    A (w7) cannot pair with B or C within capacity, so B+C is the
+    unique optimum."""
+    return KnapsackInstance(
+        name="tiny-3",
+        items=(
+            KnapsackItem("A", weight=7, value=9),
+            KnapsackItem("B", weight=4, value=7),
+            KnapsackItem("C", weight=5, value=8),
+        ),
+        capacity=10,
+    )
+
+
+def sweep_tsp_instance() -> TSPInstance:
+    """12 fictional cities for the parameter sweep.
+
+    Larger than the 9-city demo so the GA does not trivially reach
+    the optimum under every setting; no brute-force optimum is
+    claimed for this instance (12 cities is too many to enumerate),
+    the sweep only compares best lengths across settings."""
+    rng = random.Random(777)
+    cities = tuple(
+        (round(rng.uniform(0.0, 100.0), 2), round(rng.uniform(0.0, 100.0), 2))
+        for _ in range(12)
+    )
+    return TSPInstance(name="sweep-cities-12", cities=cities)
