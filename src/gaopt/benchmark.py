@@ -61,7 +61,7 @@ def run_benchmark() -> list[BenchmarkCheck]:
     _, random_len = tsp.random_search(ga.evaluations, seed=99)
     checks.append(
         BenchmarkCheck(
-            "demo TSP: GA beats random search at the same budget",
+            "demo TSP: GA beats random search at equal evaluations",
             ga.best_fitness < random_len,
             f"ga={ga.best_fitness:.2f} random={random_len:.2f} evals={ga.evaluations}",
         )
