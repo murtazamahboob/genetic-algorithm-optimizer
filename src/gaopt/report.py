@@ -62,8 +62,6 @@ def sweep_table(rows: list[SweepRow]) -> str:
         f"{'knob':<18} {'value':<22} {'best length':>12} {'evaluations':>12}",
         "-" * 68,
     ]
-    for row in lines:
-        pass
     for row in rows:
         lines.append(
             f"{row.knob:<18} {str(row.value):<22} {row.best_length:>12.2f} {row.evaluations:>12}"
