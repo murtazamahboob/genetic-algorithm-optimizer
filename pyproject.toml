@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genetic-algorithm-optimizer"
+version = "1.0.0"
+description = "Genetic algorithm optimizer from scratch: tournament selection, order crossover, swap and bit-flip mutation, elitism and a seeded RNG, applied to a fictional travelling-salesman instance (brute-force optimum) and a fictional 0/1 knapsack (dynamic-programming optimum), with optimality gaps, a parameter sweep and a random-search baseline at equal budget. Standard library only, fully offline, fictional data only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+gaop = "gaopt.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
